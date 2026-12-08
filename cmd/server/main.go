@@ -17,7 +17,7 @@ import (
 func main() {
 	addr := os.Getenv("PBA_STATS_ADDR")
 	if addr == "" {
-		addr = ":8080"
+		addr = "127.0.1.1:8088"
 	}
 
 	server := &http.Server{
