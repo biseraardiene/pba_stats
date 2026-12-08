@@ -23,7 +23,7 @@ func main() {
 	server := &http.Server{
 		Addr:              addr,
 		Handler:           httpapi.New(game.EmptyRepository{}),
-		ReadHeaderTimeout: 5 * time.Second,
+		ReadHeaderTimeout: 500 * time.Second,
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
