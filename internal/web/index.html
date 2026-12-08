@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>PBA Game Stats</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; }
+      body { margin: 0; background: #f3f4f6; color: #111827; }
+      main { max-width: 56rem; margin: 4rem auto; padding: 0 1.25rem; }
+      h1 { margin-bottom: .5rem; }
+      .panel { margin-top: 2rem; padding: 1.25rem; background: white; border-radius: .75rem; }
+      #status { color: #4b5563; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PBA Game Stats</h1>
+      <p>Browse Philippine Basketball Association games and statistics.</p>
+      <section class="panel" aria-labelledby="games-heading">
+        <h2 id="games-heading">Games</h2>
+        <p id="status" role="status">Loading games…</p>
+        <ul id="games"></ul>
+      </section>
+    </main>
+    <script>
+      const status = document.querySelector("#status");
+      const gamesList = document.querySelector("#games");
+
+      fetch("/api/v1/games")
+        .then((response) => {
+          if (!response.ok) throw new Error("Unable to load games.");
+          return response.json();
+        })
+        .then(({ data }) => {
+          status.textContent = data.length ? `${data.length} games loaded.` : "No games are available yet.";
+          for (const game of data) {
+            const item = document.createElement("li");
+            item.textContent = `${game.away_team.name} at ${game.home_team.name}`;
+            gamesList.append(item);
+          }
+        })
+        .catch(() => {
+          status.textContent = "Games could not be loaded. Please try again later.";
+        });
+    </script>
+  </body>
+</html>
